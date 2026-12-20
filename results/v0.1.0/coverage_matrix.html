@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Coverage matrix</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+         max-width: 1300px; margin: 2em auto; padding: 0 1em; color: #222; }
+  h1 { border-bottom: 2px solid #3b8bba; padding-bottom: .3em; }
+  h2 { color: #2a5d7a; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; }
+  .card { background: #fafafa; border: 1px solid #ddd; border-radius: 8px;
+          padding: 1em; }
+  .card.full { grid-column: 1 / -1; }
+  .card img { max-width: 100%; height: auto; display: block; margin: auto; }
+  ul { line-height: 1.6; }
+  .links a { margin-right: 1em; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.9em; }
+  th, td { border: 1px solid #ccc; padding: 0.4em 0.6em; vertical-align: top;
+           text-align: left; }
+  th { background: #eef3f7; }
+  table.coverage { table-layout: fixed; }
+  table.coverage th:first-child,
+  table.coverage td.princ { width: 14%; }
+  table.coverage th:not(:first-child),
+  table.coverage td.has,
+  table.coverage td.empty { width: calc((100% - 14%) / var(--n-communities, 3));
+                            word-wrap: break-word; }
+  table.coverage td.princ { background: #f4f6f8; white-space: nowrap;
+                            font-size: 0.92em; }
+  table.coverage td.princ .axis { color: #666; font-size: 0.85em; }
+  table.coverage td.has { background: #ecf7ec; }
+  table.coverage td.empty { color: #aaa; background: #fafafa;
+                            text-align: center; }
+  table.coverage tr.all-agree td.has { background: #cdebcd; }
+  table.coverage tr.all-empty td.empty { background: #f5e9e9; color: #b66; }
+  .r { display: inline-block; }
+  .legend { font-size: 0.85em; color: #555; }
+  .legend .swatch { display: inline-block; width: 14px; height: 14px;
+                    border: 1px solid #ccc; margin: 0 0.3em 0 1em;
+                    vertical-align: middle; }
+  .legend .swatch.all-agree { background: #cdebcd; }
+  .legend .swatch.all-present { background: #ecf7ec; }
+  .legend .swatch.all-empty { background: #f5e9e9; }
+  footer.provenance { font-size: 0.8em; color: #666; margin-top: 2em; }
+</style></head>
+<body>
+<p><a href="index.html">← Back to dashboard</a></p>
+<h1>FIP Coverage / Gap Matrix</h1>
+<p>For each (principle, axis), <code>✓</code> means at least one FAIR Supporting Resource was declared; blank means no declaration. Numbers in parentheses show the count of FAIR Supporting Resources.</p>
+<table>
+<thead>
+<tr>
+<th>Principle</th>
+<th>Axis</th>
+<th>Astro</th>
+<th>Bio</th>
+<th>EO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1</td>
+<td>Data</td>
+<td>✓ (1)</td>
+<td>✓ (1)</td>
+<td>✓ (1)</td>
+</tr>
+<tr>
+<td>F1</td>
+<td>Metadata</td>
+<td>✓ (1)</td>
+<td>✓ (1)</td>
+<td>✓ (1)</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>Data</td>
+<td>✓ (1)</td>
+<td></td>
+<td>✓ (2)</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>Metadata</td>
+<td>✓ (1)</td>
+<td></td>
+<td>✓ (2)</td>
+</tr>
+<tr>
+<td>F3</td>
+<td>Data</td>
+<td>✓ (1)</td>
+<td></td>
+<td>✓ (1)</td>
+</tr>
+<tr>
+<td>F3</td>
+<td>Metadata</td>
+<td>✓ (1)</td>
+<td></td>
+<td>✓ (1)</td>
+</tr>
+<tr>
+<td>F4</td>
+<td>Data</td>
+<td>✓ (1)</td>
+<td>✓ (1)</td>
+<td>✓ (2)</td>
+</tr>
+<tr>
+<td>F4</td>
+<td>Metadata</td>
+<td>✓ (1)</td>
+<td>✓ (1)</td>
+<td>✓ (1)</td>
+</tr>
+<tr>
+<td>A1</td>
+<td>Data</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>A1</td>
+<td>Metadata</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>A1.1</td>
+<td>Data</td>
+<td>✓ (1)</td>
+<td>✓ (1)</td>
+<td>✓ (1)</td>
+</tr>
+<tr>
+<td>A1.1</td>
+<td>Metadata</td>
+<td>✓ (1)</td>
+<td>✓ (1)</td>
+<td>✓ (1)</td>
+</tr>
+<tr>
+<td>A1.2</td>
+<td>Data</td>
+<td>✓ (1)</td>
+<td></td>
+<td>✓ (1)</td>
+</tr>
+<tr>
+<td>A1.2</td>
+<td>Metadata</td>
+<td>✓ (1)</td>
+<td></td>
+<td>✓ (1)</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>Data</td>
+<td>✓ (1)</td>
+<td></td>
+<td>✓ (1)</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>Metadata</td>
+<td>✓ (1)</td>
+<td></td>
+<td>✓ (1)</td>
+</tr>
+<tr>
+<td>I1</td>
+<td>Data</td>
+<td>✓ (1)</td>
+<td></td>
+<td>✓ (1)</td>
+</tr>
+<tr>
+<td>I1</td>
+<td>Metadata</td>
+<td>✓ (2)</td>
+<td>✓ (1)</td>
+<td>✓ (1)</td>
+</tr>
+<tr>
+<td>I2</td>
+<td>Data</td>
+<td>✓ (1)</td>
+<td></td>
+<td>✓ (1)</td>
+</tr>
+<tr>
+<td>I2</td>
+<td>Metadata</td>
+<td>✓ (1)</td>
+<td>✓ (1)</td>
+<td>✓ (1)</td>
+</tr>
+<tr>
+<td>I3</td>
+<td>Data</td>
+<td>✓ (2)</td>
+<td></td>
+<td>✓ (1)</td>
+</tr>
+<tr>
+<td>I3</td>
+<td>Metadata</td>
+<td>✓ (2)</td>
+<td>✓ (4)</td>
+<td>✓ (1)</td>
+</tr>
+<tr>
+<td>R1</td>
+<td>Data</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>R1</td>
+<td>Metadata</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>R1.1</td>
+<td>Data</td>
+<td>✓ (1)</td>
+<td>✓ (2)</td>
+<td>✓ (1)</td>
+</tr>
+<tr>
+<td>R1.1</td>
+<td>Metadata</td>
+<td>✓ (1)</td>
+<td>✓ (2)</td>
+<td>✓ (1)</td>
+</tr>
+<tr>
+<td>R1.2</td>
+<td>Data</td>
+<td>✓ (1)</td>
+<td></td>
+<td>✓ (1)</td>
+</tr>
+<tr>
+<td>R1.2</td>
+<td>Metadata</td>
+<td>✓ (1)</td>
+<td></td>
+<td>✓ (1)</td>
+</tr>
+<tr>
+<td>R1.3</td>
+<td>Data</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>R1.3</td>
+<td>Metadata</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>Coverage summary</h2>
+<table>
+<thead>
+<tr>
+<th>Community</th>
+<th>Cells declared</th>
+<th>Cells empty</th>
+<th>Coverage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Astro</td>
+<td>24</td>
+<td>6</td>
+<td>80%</td>
+</tr>
+<tr>
+<td>Bio</td>
+<td>11</td>
+<td>19</td>
+<td>37%</td>
+</tr>
+<tr>
+<td>EO</td>
+<td>24</td>
+<td>6</td>
+<td>80%</td>
+</tr>
+</tbody>
+</table>
+<footer class="provenance"><hr><p>Built 2026-12-20 16:00 UTC by <a href="https://github.com/annefou/FIP-Analyzer">FIP-Analyzer</a> v0.1.0 (<a href="https://github.com/annefou/FIP-Analyzer/commit/9ca3684">9ca3684</a>) from the nanopub network. FIPs compared: <a href="https://w3id.org/np/RA0nlMrlMJFm_NqQvPuES73-0rNa8A35VXlHWLMtWrRuY">FIESTA Astro FIP v1.0.0</a>, <a href="https://w3id.org/np/RAiEW_g7wsXXMJINFJ3Qx7h2avPu1rx4yp1SE7Mw8jFkU">FIESTA Bio FIP v1.0.0</a>, <a href="https://w3id.org/np/RAQXwdUrfZ40k2MdeDv9fokzyh35UKuN3w17G2yO4Wm8A">FIESTA EO FIP v1.0.2</a>. This is the snapshot kept with the release.</p></footer>
+</body></html>

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Overlap & uniqueness</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+         max-width: 1300px; margin: 2em auto; padding: 0 1em; color: #222; }
+  h1 { border-bottom: 2px solid #3b8bba; padding-bottom: .3em; }
+  h2 { color: #2a5d7a; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; }
+  .card { background: #fafafa; border: 1px solid #ddd; border-radius: 8px;
+          padding: 1em; }
+  .card.full { grid-column: 1 / -1; }
+  .card img { max-width: 100%; height: auto; display: block; margin: auto; }
+  ul { line-height: 1.6; }
+  .links a { margin-right: 1em; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.9em; }
+  th, td { border: 1px solid #ccc; padding: 0.4em 0.6em; vertical-align: top;
+           text-align: left; }
+  th { background: #eef3f7; }
+  table.coverage { table-layout: fixed; }
+  table.coverage th:first-child,
+  table.coverage td.princ { width: 14%; }
+  table.coverage th:not(:first-child),
+  table.coverage td.has,
+  table.coverage td.empty { width: calc((100% - 14%) / var(--n-communities, 3));
+                            word-wrap: break-word; }
+  table.coverage td.princ { background: #f4f6f8; white-space: nowrap;
+                            font-size: 0.92em; }
+  table.coverage td.princ .axis { color: #666; font-size: 0.85em; }
+  table.coverage td.has { background: #ecf7ec; }
+  table.coverage td.empty { color: #aaa; background: #fafafa;
+                            text-align: center; }
+  table.coverage tr.all-agree td.has { background: #cdebcd; }
+  table.coverage tr.all-empty td.empty { background: #f5e9e9; color: #b66; }
+  .r { display: inline-block; }
+  .legend { font-size: 0.85em; color: #555; }
+  .legend .swatch { display: inline-block; width: 14px; height: 14px;
+                    border: 1px solid #ccc; margin: 0 0.3em 0 1em;
+                    vertical-align: middle; }
+  .legend .swatch.all-agree { background: #cdebcd; }
+  .legend .swatch.all-present { background: #ecf7ec; }
+  .legend .swatch.all-empty { background: #f5e9e9; }
+  footer.provenance { font-size: 0.8em; color: #666; margin-top: 2em; }
+</style></head>
+<body>
+<p><a href="index.html">← Back to dashboard</a></p>
+<h1>FAIR Supporting Resource Overlap &amp; Uniqueness Analysis</h1>
+<p>Comparing the FAIR Supporting Resources declared by 3 FIPs across all FAIR principles and axes.</p>
+<h2>FAIR Supporting Resource totals</h2>
+<table>
+<thead>
+<tr>
+<th>Community</th>
+<th>Distinct FAIR Supporting Resources declared</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Astro</td>
+<td>15</td>
+</tr>
+<tr>
+<td>Bio</td>
+<td>11</td>
+</tr>
+<tr>
+<td>EO</td>
+<td>12</td>
+</tr>
+</tbody>
+</table>
+<h2>Pairwise Jaccard similarity</h2>
+<p>Jaccard = |A ∩ B| / |A ∪ B|. 1.0 = identical, 0.0 = disjoint.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Astro</th>
+<th>Bio</th>
+<th>EO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Astro</td>
+<td>1.00</td>
+<td>0.04</td>
+<td>0.23</td>
+</tr>
+<tr>
+<td>Bio</td>
+<td>0.04</td>
+<td>1.00</td>
+<td>0.05</td>
+</tr>
+<tr>
+<td>EO</td>
+<td>0.23</td>
+<td>0.05</td>
+<td>1.00</td>
+</tr>
+</tbody>
+</table>
+<h2>Shared by all 3 communities (1)</h2>
+<ul>
+<li>CC BY 4.0<br />
+<code>http://purl.org/np/RAQ__sGdY_Qc7l1O_zmn4nr-pMBOxKU04Ur9s998rS6Fc#CC-BY-4.0</code></li>
+</ul>
+<h2>Shared by some (but not all)</h2>
+<h3>Astro + EO (4)</h3>
+<ul>
+<li>DOI<br />
+<code>http://purl.org/np/RAnAWGdeI_1GGmDAqv-vZjby5XqbL2ZujNz1vgwK_6cRI#DOI</code></li>
+<li>HTTPS<br />
+<code>http://purl.org/np/RAF1ANn-BCFop0OBMOC7S8NtG0y_xYhRX4tAu37XZVCo0#HTTPS</code></li>
+<li>Open Data<br />
+<code>http://purl.org/np/RA63-_ZV5MsUMBGvOTpqpqg3rxn7dSkHD8HOq4f2cdyvc#OPENDATA</code></li>
+<li>Zenodo<br />
+<code>http://purl.org/np/RAQKRYjUrndhJAbsgnuhr1Z3DecqtWVl1qUTC2cPpyLDY#Zenodo</code></li>
+</ul>
+<h2>Unique to each community</h2>
+<h3>Astro only (10)</h3>
+<ul>
+<li>eXtensible Markup Language (XML)<br />
+<code>https://w3id.org/np/RAQLETXaxPTEvZdt7Cx761TwcHLzBKPF3J6bM5YCY2llY#XML</code></li>
+<li>Flexible Image Transport System<br />
+<code>https://w3id.org/np/RAtnRDavQjABwiKC6fVOj6JM2gVb8tucL1a0JMXDaFX6E#FITS</code></li>
+<li>IVOA Registry of Registries<br />
+<code>https://w3id.org/np/RAu5SrjM56Qjb98u16xX1exNy2duQ-a8WLmT6LZvrD15M#ROFR</code></li>
+<li>IVOA Vocabulary: Unified Astronomy Thesaurus<br />
+<code>https://w3id.org/np/RAo2oTUaKUJthBJuTtbFTup8YCqRtQst2jZXaoC_WJyD0#IVOA-UAT</code></li>
+<li>MMODA Astrophysical Workflow Ontology<br />
+<code>https://w3id.org/np/RAxGbgNQrpSRn-FbplfMctnwVkA-JFtaBNNsKncsEIUio#MMODA-Astrophysical-Workflow-Ontology</code></li>
+<li>Observation Data Model Core Components and its Implementation in the Table Access Protocol<br />
+<code>https://doi.org/10.25504/FAIRsharing.rYgXhw</code></li>
+<li>Ontology of Astronomical Object Types<br />
+<code>https://w3id.org/np/RA7MvnynpQdD9D3GcrSKwES5DM8HX0hv8SWMIlADGpcsg#IVOA-ObjectTypeOntology</code></li>
+<li>PROV-O<br />
+<code>http://purl.org/np/RAnkRRbkigfQpL2ERK1jVqwA9Brwu1GcORfTbfQMWHfC4#PROV-O</code></li>
+<li>RDF<br />
+<code>http://purl.org/np/RAutRQwoS4d5eLq7eBV1xsnWZ2spDYH4xfhhRzOxSZdhs#RDF</code></li>
+<li>Strasbourg Astronomy Data Centre Policy<br />
+<code>https://w3id.org/np/RAcyJcAfvxoi1xFUP_kK6ygECRT01EBRlAS7E30rSfLCg#CDS_Policy</code></li>
+</ul>
+<h3>Bio only (10)</h3>
+<ul>
+<li>Biological Imaging methods Ontology<br />
+<code>https://doi.org/10.25504/FAIRsharing.ny3z9j</code></li>
+<li>CC0 1.0<br />
+<code>http://purl.org/np/RAq55jS4TCF-u0HLARDjWevzMv8k-NY7737bSJVzRAY2w#CC0-1.0</code></li>
+<li>Cellular Microscopy Phenotype Ontology<br />
+<code>https://doi.org/10.25504/FAIRsharing.knp11s</code></li>
+<li>Experimental Factor Ontology<br />
+<code>https://doi.org/10.25504/FAIRsharing.1gr4tz</code></li>
+<li>HTTP<br />
+<code>http://purl.org/np/RAm6jl2f_ysCwqHyEEJjb7vdEnZXMwtNyIXSjsbNU3In8#HTTP</code></li>
+<li>Image Data Resource<br />
+<code>https://doi.org/10.25504/FAIRsharing.6wf1zw</code></li>
+<li>JSON<br />
+<code>http://purl.org/np/RAypIT9C-q0n_Y2tOPqCOM19ETJNWdvNI40rVF11AMoiw#JSON</code></li>
+<li>National Center for Biotechnology Information Taxonomy<br />
+<code>https://w3id.org/np/RAPNgQSBTCvTZFkscxMdUvcCqTWMQN-icClHjdRNOQMPw#NCBI-Taxonomy</code></li>
+<li>SNOMED CT ontology<br />
+<code>http://purl.org/np/RAW1zDE59iIcXR1Z3Nxpn1Md_RDfI_BDXUgqAGvuiZthE#SNOMED-CT</code></li>
+<li>URI<br />
+<code>http://purl.org/np/RA5-OsT0-sjRbcoFEGfOzkrcFtExipMRmoLErzg5QWL7c#URI</code></li>
+</ul>
+<h3>EO only (7)</h3>
+<ul>
+<li>DataCite Metadata Scheme<br />
+<code>http://purl.org/np/RAko0U2Q8boW-drM8t11DcbX6Ixu2mcSQf-2BrM07geIQ#datacite_metadata_scheme</code></li>
+<li>JSON-LD<br />
+<code>http://purl.org/np/RAQKjgd7Ug9xSo4J0REW_AHGOJyaF9-ydj60nunqQ0qVg#JSON-LD</code></li>
+<li>NetCDF<br />
+<code>http://purl.org/np/RAdLEtIqBBprmFUyN3rnpq_30o8G35R95_YqNYEdKmX6M#NetCDF</code></li>
+<li>NetCDF CF-1.11<br />
+<code>https://w3id.org/np/RAkpXh4lrX4YOVdi-V2jIJghv0XQ2h9b9TG5mC8SMcYwU#NetCDF_CF1.11</code></li>
+<li>NIRD-RDA<br />
+<code>https://w3id.org/np/RAgLTm3t9e80uUMm0Zhh0hS8lGzCFeAuQUiqJSERR9oAM#NIRD-RDA</code></li>
+<li>RO-Crate<br />
+<code>https://w3id.org/np/RAQy_EWHjCh-ARWWzc44pR1JeFiIxFQyNYNt-_IyflkQM#RO-Crate</code></li>
+<li>ZMPP<br />
+<code>https://w3id.org/np/RAkz7MWhq2kOVFnmFG45BasszmWpp9IIsoNbowfxPplvA#ZMPP</code></li>
+</ul>
+<footer class="provenance"><hr><p>Built 2026-12-20 16:00 UTC by <a href="https://github.com/annefou/FIP-Analyzer">FIP-Analyzer</a> v0.1.0 (<a href="https://github.com/annefou/FIP-Analyzer/commit/9ca3684">9ca3684</a>) from the nanopub network. FIPs compared: <a href="https://w3id.org/np/RA0nlMrlMJFm_NqQvPuES73-0rNa8A35VXlHWLMtWrRuY">FIESTA Astro FIP v1.0.0</a>, <a href="https://w3id.org/np/RAiEW_g7wsXXMJINFJ3Qx7h2avPu1rx4yp1SE7Mw8jFkU">FIESTA Bio FIP v1.0.0</a>, <a href="https://w3id.org/np/RAQXwdUrfZ40k2MdeDv9fokzyh35UKuN3w17G2yO4Wm8A">FIESTA EO FIP v1.0.2</a>. This is the snapshot kept with the release.</p></footer>
+</body></html>

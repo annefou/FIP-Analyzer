@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Side-by-side comparison</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+         max-width: 1300px; margin: 2em auto; padding: 0 1em; color: #222; }
+  h1 { border-bottom: 2px solid #3b8bba; padding-bottom: .3em; }
+  h2 { color: #2a5d7a; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; }
+  .card { background: #fafafa; border: 1px solid #ddd; border-radius: 8px;
+          padding: 1em; }
+  .card.full { grid-column: 1 / -1; }
+  .card img { max-width: 100%; height: auto; display: block; margin: auto; }
+  ul { line-height: 1.6; }
+  .links a { margin-right: 1em; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.9em; }
+  th, td { border: 1px solid #ccc; padding: 0.4em 0.6em; vertical-align: top;
+           text-align: left; }
+  th { background: #eef3f7; }
+  table.coverage { table-layout: fixed; }
+  table.coverage th:first-child,
+  table.coverage td.princ { width: 14%; }
+  table.coverage th:not(:first-child),
+  table.coverage td.has,
+  table.coverage td.empty { width: calc((100% - 14%) / var(--n-communities, 3));
+                            word-wrap: break-word; }
+  table.coverage td.princ { background: #f4f6f8; white-space: nowrap;
+                            font-size: 0.92em; }
+  table.coverage td.princ .axis { color: #666; font-size: 0.85em; }
+  table.coverage td.has { background: #ecf7ec; }
+  table.coverage td.empty { color: #aaa; background: #fafafa;
+                            text-align: center; }
+  table.coverage tr.all-agree td.has { background: #cdebcd; }
+  table.coverage tr.all-empty td.empty { background: #f5e9e9; color: #b66; }
+  .r { display: inline-block; }
+  .legend { font-size: 0.85em; color: #555; }
+  .legend .swatch { display: inline-block; width: 14px; height: 14px;
+                    border: 1px solid #ccc; margin: 0 0.3em 0 1em;
+                    vertical-align: middle; }
+  .legend .swatch.all-agree { background: #cdebcd; }
+  .legend .swatch.all-present { background: #ecf7ec; }
+  .legend .swatch.all-empty { background: #f5e9e9; }
+  footer.provenance { font-size: 0.8em; color: #666; margin-top: 2em; }
+</style></head>
+<body>
+<p><a href="index.html">← Back to dashboard</a></p>
+<h1>FIP Side-by-Side Comparison</h1>
+<p>Comparing 3 FAIR Implementation Profiles:</p>
+<ul>
+<li><strong>Astro</strong> — FIESTA Astro FIP — created 2025-10-29T20:50:19+00:00</li>
+<li><strong>Bio</strong> — FIESTA Bio FIP — created 2025-08-29T14:58:19+00:00</li>
+<li><strong>EO</strong> — FIESTA EO FIP — created 2026-01-26T10:58:40+00:00</li>
+</ul>
+<h2>F1 - Globally unique and persistent identifiers</h2>
+<table>
+<thead>
+<tr>
+<th>Principle</th>
+<th>Axis</th>
+<th>Astro</th>
+<th>Bio</th>
+<th>EO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1</td>
+<td>Data</td>
+<td>• DOI</td>
+<td>• URI</td>
+<td>• DOI</td>
+</tr>
+<tr>
+<td>F1</td>
+<td>Metadata</td>
+<td>• DOI</td>
+<td>• URI</td>
+<td>• DOI</td>
+</tr>
+</tbody>
+</table>
+<h2>F2 - Data described with rich metadata</h2>
+<table>
+<thead>
+<tr>
+<th>Principle</th>
+<th>Axis</th>
+<th>Astro</th>
+<th>Bio</th>
+<th>EO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F2</td>
+<td>Data</td>
+<td>• Observation Data Model Core Components and its Implementation in the Table Access Protocol</td>
+<td>—</td>
+<td>• NetCDF CF-1.11<br>• RO-Crate</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>Metadata</td>
+<td>• Observation Data Model Core Components and its Implementation in the Table Access Protocol</td>
+<td>—</td>
+<td>• NetCDF CF-1.11<br>• RO-Crate</td>
+</tr>
+</tbody>
+</table>
+<h2>F3 - Metadata include identifier of data</h2>
+<table>
+<thead>
+<tr>
+<th>Principle</th>
+<th>Axis</th>
+<th>Astro</th>
+<th>Bio</th>
+<th>EO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F3</td>
+<td>Data</td>
+<td>• Flexible Image Transport System</td>
+<td>—</td>
+<td>• DOI</td>
+</tr>
+<tr>
+<td>F3</td>
+<td>Metadata</td>
+<td>• Flexible Image Transport System</td>
+<td>—</td>
+<td>• DOI</td>
+</tr>
+</tbody>
+</table>
+<h2>F4 - Metadata registered in searchable resource</h2>
+<table>
+<thead>
+<tr>
+<th>Principle</th>
+<th>Axis</th>
+<th>Astro</th>
+<th>Bio</th>
+<th>EO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F4</td>
+<td>Data</td>
+<td>• Zenodo</td>
+<td>• Image Data Resource</td>
+<td>• NIRD-RDA<br>• Zenodo</td>
+</tr>
+<tr>
+<td>F4</td>
+<td>Metadata</td>
+<td>• IVOA Registry of Registries</td>
+<td>• Image Data Resource</td>
+<td>• Zenodo</td>
+</tr>
+</tbody>
+</table>
+<h2>A1 - Retrievable by identifier using standard protocol</h2>
+<table>
+<thead>
+<tr>
+<th>Principle</th>
+<th>Axis</th>
+<th>Astro</th>
+<th>Bio</th>
+<th>EO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>A1.1 - Protocol is open, free, universally implementable</h2>
+<table>
+<thead>
+<tr>
+<th>Principle</th>
+<th>Axis</th>
+<th>Astro</th>
+<th>Bio</th>
+<th>EO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1.1</td>
+<td>Data</td>
+<td>• HTTPS</td>
+<td>• HTTP</td>
+<td>• HTTPS</td>
+</tr>
+<tr>
+<td>A1.1</td>
+<td>Metadata</td>
+<td>• HTTPS</td>
+<td>• HTTP</td>
+<td>• HTTPS</td>
+</tr>
+</tbody>
+</table>
+<h2>A1.2 - Protocol allows authentication/authorization</h2>
+<table>
+<thead>
+<tr>
+<th>Principle</th>
+<th>Axis</th>
+<th>Astro</th>
+<th>Bio</th>
+<th>EO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1.2</td>
+<td>Data</td>
+<td>• Open Data</td>
+<td>—</td>
+<td>• Open Data</td>
+</tr>
+<tr>
+<td>A1.2</td>
+<td>Metadata</td>
+<td>• Open Data</td>
+<td>—</td>
+<td>• Open Data</td>
+</tr>
+</tbody>
+</table>
+<h2>A2 - Metadata accessible even when data unavailable</h2>
+<table>
+<thead>
+<tr>
+<th>Principle</th>
+<th>Axis</th>
+<th>Astro</th>
+<th>Bio</th>
+<th>EO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A2</td>
+<td>Data</td>
+<td>• Strasbourg Astronomy Data Centre Policy</td>
+<td>—</td>
+<td>• ZMPP</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>Metadata</td>
+<td>• Strasbourg Astronomy Data Centre Policy</td>
+<td>—</td>
+<td>• ZMPP</td>
+</tr>
+</tbody>
+</table>
+<h2>I1 - Knowledge representation language used</h2>
+<table>
+<thead>
+<tr>
+<th>Principle</th>
+<th>Axis</th>
+<th>Astro</th>
+<th>Bio</th>
+<th>EO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I1</td>
+<td>Data</td>
+<td>• Flexible Image Transport System</td>
+<td>—</td>
+<td>• NetCDF</td>
+</tr>
+<tr>
+<td>I1</td>
+<td>Metadata</td>
+<td>• eXtensible Markup Language (XML)<br>• RDF</td>
+<td>• JSON</td>
+<td>• JSON-LD</td>
+</tr>
+</tbody>
+</table>
+<h2>I2 - FAIR vocabularies used</h2>
+<table>
+<thead>
+<tr>
+<th>Principle</th>
+<th>Axis</th>
+<th>Astro</th>
+<th>Bio</th>
+<th>EO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I2</td>
+<td>Data</td>
+<td>• IVOA Vocabulary: Unified Astronomy Thesaurus</td>
+<td>—</td>
+<td>• NetCDF CF-1.11</td>
+</tr>
+<tr>
+<td>I2</td>
+<td>Metadata</td>
+<td>• IVOA Vocabulary: Unified Astronomy Thesaurus</td>
+<td>• National Center for Biotechnology Information Taxonomy</td>
+<td>• RO-Crate</td>
+</tr>
+</tbody>
+</table>
+<h2>I3 - Qualified references to other data</h2>
+<table>
+<thead>
+<tr>
+<th>Principle</th>
+<th>Axis</th>
+<th>Astro</th>
+<th>Bio</th>
+<th>EO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I3</td>
+<td>Data</td>
+<td>• MMODA Astrophysical Workflow Ontology<br>• Ontology of Astronomical Object Types</td>
+<td>—</td>
+<td>• DataCite Metadata Scheme</td>
+</tr>
+<tr>
+<td>I3</td>
+<td>Metadata</td>
+<td>• MMODA Astrophysical Workflow Ontology<br>• Ontology of Astronomical Object Types</td>
+<td>• Biological Imaging methods Ontology<br>• Cellular Microscopy Phenotype Ontology<br>• Experimental Factor Ontology<br>• SNOMED CT ontology</td>
+<td>• RO-Crate</td>
+</tr>
+</tbody>
+</table>
+<h2>R1 - Richly described with accurate attributes</h2>
+<table>
+<thead>
+<tr>
+<th>Principle</th>
+<th>Axis</th>
+<th>Astro</th>
+<th>Bio</th>
+<th>EO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>R1.1 - Clear and accessible data usage license</h2>
+<table>
+<thead>
+<tr>
+<th>Principle</th>
+<th>Axis</th>
+<th>Astro</th>
+<th>Bio</th>
+<th>EO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1.1</td>
+<td>Data</td>
+<td>• CC BY 4.0</td>
+<td>• CC BY 4.0<br>• CC0 1.0</td>
+<td>• CC BY 4.0</td>
+</tr>
+<tr>
+<td>R1.1</td>
+<td>Metadata</td>
+<td>• CC BY 4.0</td>
+<td>• CC BY 4.0<br>• CC0 1.0</td>
+<td>• CC BY 4.0</td>
+</tr>
+</tbody>
+</table>
+<h2>R1.2 - Detailed provenance</h2>
+<table>
+<thead>
+<tr>
+<th>Principle</th>
+<th>Axis</th>
+<th>Astro</th>
+<th>Bio</th>
+<th>EO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1.2</td>
+<td>Data</td>
+<td>• PROV-O</td>
+<td>—</td>
+<td>• NetCDF CF-1.11</td>
+</tr>
+<tr>
+<td>R1.2</td>
+<td>Metadata</td>
+<td>• PROV-O</td>
+<td>—</td>
+<td>• RO-Crate</td>
+</tr>
+</tbody>
+</table>
+<h2>R1.3 - Meet domain-relevant community standards</h2>
+<table>
+<thead>
+<tr>
+<th>Principle</th>
+<th>Axis</th>
+<th>Astro</th>
+<th>Bio</th>
+<th>EO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<footer class="provenance"><hr><p>Built 2026-12-20 16:00 UTC by <a href="https://github.com/annefou/FIP-Analyzer">FIP-Analyzer</a> v0.1.0 (<a href="https://github.com/annefou/FIP-Analyzer/commit/9ca3684">9ca3684</a>) from the nanopub network. FIPs compared: <a href="https://w3id.org/np/RA0nlMrlMJFm_NqQvPuES73-0rNa8A35VXlHWLMtWrRuY">FIESTA Astro FIP v1.0.0</a>, <a href="https://w3id.org/np/RAiEW_g7wsXXMJINFJ3Qx7h2avPu1rx4yp1SE7Mw8jFkU">FIESTA Bio FIP v1.0.0</a>, <a href="https://w3id.org/np/RAQXwdUrfZ40k2MdeDv9fokzyh35UKuN3w17G2yO4Wm8A">FIESTA EO FIP v1.0.2</a>. This is the snapshot kept with the release.</p></footer>
+</body></html>
