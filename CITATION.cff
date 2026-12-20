@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+title: FIP-Analyzer
+message: >-
+  If you use FIP-Analyzer or its FIESTA FIP comparison, please cite it using
+  the metadata in this file.
+type: software
+authors:
+  - family-names: Fouilloux
+    given-names: Anne
+    orcid: https://orcid.org/0000-0002-1784-2920
+    affiliation: LifeWatch ERIC
+repository-code: https://github.com/annefou/FIP-Analyzer
+url: https://annefou.github.io/FIP-Analyzer/
+abstract: >-
+  Scripts that read FAIR Implementation Profiles (FIPs) from the nanopublication
+  network and compare several communities side by side, principle by principle
+  and for data and metadata separately. The comparison sorts each cell into
+  shared choices, a recommended primary standard with community extensions,
+  domain-specific choices that call for pluggable tools, and principles no
+  community has addressed yet. Applied to the Astro, Bio and EO FIPs of the
+  FIESTA communities to derive implications for Galaxy tools; the results of
+  each release are kept in results/. Developed in the OSCARS-FIESTA project
+  (EU Horizon Europe grant 101129751). Its sister tool fip-mcp
+  (doi:10.5281/zenodo.24155500) gives the same comparison to AI agents.
+keywords:
+  - FAIR
+  - FAIR Implementation Profile
+  - FIP
+  - nanopublications
+  - FIESTA
+  - Galaxy
+license: MIT
+version: 0.1.0
+date-released: 2026-12-20
+references:
+  - type: software
+    title: fip-mcp
+    doi: 10.5281/zenodo.24155500
+    authors:
+      - family-names: Fouilloux
+        given-names: Anne

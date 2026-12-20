@@ -7,8 +7,10 @@ This script reads .trig files containing FIP metadata, fetches the full declarat
 from the nanopublication network, and organizes them by FAIR principle.
 """
 
+import re
 import sys
 import json
+from functools import lru_cache
 from pathlib import Path
 
 try:
@@ -173,6 +175,47 @@ def fetch_nanopub(uri: str, format_type: str = "trig") -> ConjunctiveGraph:
             continue
     
     return None
+
+
+_NP_ID = re.compile(r"^(https?://(?:purl\.org|w3id\.org)/np/RA[A-Za-z0-9_-]{43})")
+
+
+def _local_name(uri: str) -> str:
+    return uri.rstrip("/").rsplit("/", 1)[-1].rsplit("#", 1)[-1]
+
+
+@lru_cache(maxsize=None)
+def resolve_resource_label(uri: str) -> str:
+    """Human-readable name of a FAIR Supporting Resource, read from the network:
+    the rdfs:label in the resource's own nanopub, or the DataCite title of a
+    FAIRsharing DOI. Falls back to the last part of the URI."""
+    fallback = _local_name(uri).replace("-", " ").replace("_", " ")
+    if uri.startswith("https://doi.org/10.25504/FAIRsharing."):
+        try:
+            r = requests.get(uri, headers={"Accept": "application/vnd.citationstyles.csl+json"}, timeout=30)
+            title = r.json().get("title", "") if r.ok else ""
+        except Exception:
+            title = ""
+        return title.removeprefix("FAIRsharing record for: ").strip() or fallback
+    m = _NP_ID.match(uri)
+    if not m:
+        return fallback
+    g = fetch_nanopub(m.group(1))
+    if g is None:
+        return fallback
+    # The resource is sometimes cited as .../RAxxx/Name while its nanopub
+    # introduces .../RAxxx#Name: match on the local name as well.
+    local = _local_name(uri)
+    label = ""
+    for s, o in g.subject_objects(RDFS.label):
+        if str(s) == uri:
+            label = str(o)
+            break
+        if not label and _local_name(str(s)) == local:
+            label = str(o)
+    # Labels may list variants separated by "|": the first is the name.
+    label = label.split("|")[0].strip()
+    return label or fallback
 
 
 def read_fip_from_json(json_filepath: str) -> tuple:
@@ -358,14 +401,7 @@ def parse_declaration(decl_graph: ConjunctiveGraph, debug: bool = False) -> dict
         if declaration["resource_uri"] in labels:
             declaration["resource_label"] = labels[declaration["resource_uri"]]
         else:
-            # Try to extract name from URI
-            uri = declaration["resource_uri"]
-            if "#" in uri:
-                declaration["resource_label"] = uri.split("#")[-1].replace("-", " ").replace("_", " ")
-            elif "/" in uri:
-                last_part = uri.split("/")[-1]
-                if last_part:
-                    declaration["resource_label"] = last_part.replace("-", " ").replace("_", " ")
+            declaration["resource_label"] = resolve_resource_label(declaration["resource_uri"])
     
     if debug and declaration["question_id"]:
         print(f"   Parsed: {declaration['question_id']} -> {declaration.get('resource_label', 'Unknown')}")
@@ -389,14 +425,12 @@ def organize_by_principle(declarations: list) -> dict:
         
         # Parse question ID format: "F1-D", "F1-MD", "A1.1-D", "R1.2-MD", etc.
         # The principle is before the dash, the type (D or MD) is after
+        # Some questions (F2, F3, A2 in the FIP questionnaire) have no -D/-MD
+        # suffix: one answer covers both data and metadata.
         if "-" in q_id:
-            parts = q_id.rsplit("-", 1)
-            principle = parts[0]
-            dtype = parts[1] if len(parts) > 1 else "D"
+            principle, dtype = q_id.rsplit("-", 1)
         else:
-            # Fallback: try to extract principle from the ID
-            principle = q_id
-            dtype = "D"
+            principle, dtype = q_id, "BOTH"
         
         # Normalize principle (e.g., "A1.1" -> "A1.1")
         if principle in organized:
@@ -406,10 +440,9 @@ def organize_by_principle(declarations: list) -> dict:
                 "type": decl.get("resource_type", "current"),
             }
             
-            if dtype.upper() == "MD":
-                organized[principle]["metadata"].append(resource_info)
-            else:
-                organized[principle]["data"].append(resource_info)
+            axes = {"MD": ["metadata"], "D": ["data"]}.get(dtype.upper(), ["data", "metadata"])
+            for axis in axes:
+                organized[principle][axis].append(dict(resource_info))
     
     return organized
 

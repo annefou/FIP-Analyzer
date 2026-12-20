@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Galaxy implications</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+         max-width: 1300px; margin: 2em auto; padding: 0 1em; color: #222; }
+  h1 { border-bottom: 2px solid #3b8bba; padding-bottom: .3em; }
+  h2 { color: #2a5d7a; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; }
+  .card { background: #fafafa; border: 1px solid #ddd; border-radius: 8px;
+          padding: 1em; }
+  .card.full { grid-column: 1 / -1; }
+  .card img { max-width: 100%; height: auto; display: block; margin: auto; }
+  ul { line-height: 1.6; }
+  .links a { margin-right: 1em; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.9em; }
+  th, td { border: 1px solid #ccc; padding: 0.4em 0.6em; vertical-align: top;
+           text-align: left; }
+  th { background: #eef3f7; }
+  table.coverage { table-layout: fixed; }
+  table.coverage th:first-child,
+  table.coverage td.princ { width: 14%; }
+  table.coverage th:not(:first-child),
+  table.coverage td.has,
+  table.coverage td.empty { width: calc((100% - 14%) / var(--n-communities, 3));
+                            word-wrap: break-word; }
+  table.coverage td.princ { background: #f4f6f8; white-space: nowrap;
+                            font-size: 0.92em; }
+  table.coverage td.princ .axis { color: #666; font-size: 0.85em; }
+  table.coverage td.has { background: #ecf7ec; }
+  table.coverage td.empty { color: #aaa; background: #fafafa;
+                            text-align: center; }
+  table.coverage tr.all-agree td.has { background: #cdebcd; }
+  table.coverage tr.all-empty td.empty { background: #f5e9e9; color: #b66; }
+  .r { display: inline-block; }
+  .legend { font-size: 0.85em; color: #555; }
+  .legend .swatch { display: inline-block; width: 14px; height: 14px;
+                    border: 1px solid #ccc; margin: 0 0.3em 0 1em;
+                    vertical-align: middle; }
+  .legend .swatch.all-agree { background: #cdebcd; }
+  .legend .swatch.all-present { background: #ecf7ec; }
+  .legend .swatch.all-empty { background: #f5e9e9; }
+  footer.provenance { font-size: 0.8em; color: #666; margin-top: 2em; }
+</style></head>
+<body>
+<p><a href="index.html">← Back to dashboard</a></p>
+<h1>Galaxy-tool implications</h1>
+<p>For each FAIR principle and axis, the choices by <strong>Astro, Bio, EO</strong> fall into one of four categories below.</p>
+<h2>✅ Consensus</h2>
+<ul>
+<li><strong>R1.1 Data</strong> (R1.1 - Clear and accessible data usage license) → shared: <strong>CC BY 4.0</strong>. <strong>Astro</strong>: CC BY 4.0 | <strong>Bio</strong>: CC BY 4.0, CC0 1.0 | <strong>EO</strong>: CC BY 4.0</li>
+<li><strong>R1.1 Metadata</strong> (R1.1 - Clear and accessible data usage license) → shared: <strong>CC BY 4.0</strong>. <strong>Astro</strong>: CC BY 4.0 | <strong>Bio</strong>: CC BY 4.0, CC0 1.0 | <strong>EO</strong>: CC BY 4.0</li>
+</ul>
+<h2>💡 Recommended primary standard + community extensions</h2>
+<p>Galaxy tools should support the primary standard below. Communities that chose differently — or haven't chosen yet — extend the tool when they want to use it.</p>
+<ul>
+<li><strong>F1 Data</strong> (F1 - Globally unique and persistent identifiers) → <strong>Astro</strong>: DOI | <strong>Bio</strong>: URI | <strong>EO</strong>: DOI. recommend supporting <strong>DOI</strong> (used by <strong>Astro, EO</strong>); <strong>Bio</strong> extend tools to support their choice.</li>
+<li><strong>F1 Metadata</strong> (F1 - Globally unique and persistent identifiers) → <strong>Astro</strong>: DOI | <strong>Bio</strong>: URI | <strong>EO</strong>: DOI. recommend supporting <strong>DOI</strong> (used by <strong>Astro, EO</strong>); <strong>Bio</strong> extend tools to support their choice.</li>
+<li><strong>F4 Data</strong> (F4 - Metadata registered in searchable resource) → <strong>Astro</strong>: Zenodo | <strong>Bio</strong>: Image Data Resource | <strong>EO</strong>: NIRD-RDA, Zenodo. recommend supporting <strong>Zenodo</strong> (used by <strong>Astro, EO</strong>); <strong>Bio</strong> extend tools to support their choice.</li>
+<li><strong>A1.1 Data</strong> (A1.1 - Protocol is open, free, universally implementable) → <strong>Astro</strong>: HTTPS | <strong>Bio</strong>: HTTP | <strong>EO</strong>: HTTPS. recommend supporting <strong>HTTPS</strong> (used by <strong>Astro, EO</strong>); <strong>Bio</strong> extend tools to support their choice.</li>
+<li><strong>A1.1 Metadata</strong> (A1.1 - Protocol is open, free, universally implementable) → <strong>Astro</strong>: HTTPS | <strong>Bio</strong>: HTTP | <strong>EO</strong>: HTTPS. recommend supporting <strong>HTTPS</strong> (used by <strong>Astro, EO</strong>); <strong>Bio</strong> extend tools to support their choice.</li>
+<li><strong>A1.2 Data</strong> (A1.2 - Protocol allows authentication/authorization) → <strong>Astro</strong>: Open Data | <strong>Bio</strong>: — | <strong>EO</strong>: Open Data. recommend supporting <strong>Open Data</strong> (used by <strong>Astro, EO</strong>); <strong>Bio</strong> extend when interested.</li>
+<li><strong>A1.2 Metadata</strong> (A1.2 - Protocol allows authentication/authorization) → <strong>Astro</strong>: Open Data | <strong>Bio</strong>: — | <strong>EO</strong>: Open Data. recommend supporting <strong>Open Data</strong> (used by <strong>Astro, EO</strong>); <strong>Bio</strong> extend when interested.</li>
+</ul>
+<h2>⚠️ Domain-specific — build tools pluggable</h2>
+<p>Choices look genuinely domain-specific. Build tools with a pluggable layer; each community plugs in their own choice.</p>
+<ul>
+<li><strong>F2 Data</strong> (F2 - Data described with rich metadata) → <strong>Astro</strong>: Observation Data Model Core Components and its Implementation in the Table Access Protocol | <strong>Bio</strong>: — | <strong>EO</strong>: NetCDF CF-1.11, RO-Crate.</li>
+<li><strong>F2 Metadata</strong> (F2 - Data described with rich metadata) → <strong>Astro</strong>: Observation Data Model Core Components and its Implementation in the Table Access Protocol | <strong>Bio</strong>: — | <strong>EO</strong>: NetCDF CF-1.11, RO-Crate.</li>
+<li><strong>F3 Data</strong> (F3 - Metadata include identifier of data) → <strong>Astro</strong>: Flexible Image Transport System | <strong>Bio</strong>: — | <strong>EO</strong>: DOI.</li>
+<li><strong>F3 Metadata</strong> (F3 - Metadata include identifier of data) → <strong>Astro</strong>: Flexible Image Transport System | <strong>Bio</strong>: — | <strong>EO</strong>: DOI.</li>
+<li><strong>F4 Metadata</strong> (F4 - Metadata registered in searchable resource) → <strong>Astro</strong>: IVOA Registry of Registries | <strong>Bio</strong>: Image Data Resource | <strong>EO</strong>: Zenodo.</li>
+<li><strong>A2 Data</strong> (A2 - Metadata accessible even when data unavailable) → <strong>Astro</strong>: Strasbourg Astronomy Data Centre Policy | <strong>Bio</strong>: — | <strong>EO</strong>: ZMPP.</li>
+<li><strong>A2 Metadata</strong> (A2 - Metadata accessible even when data unavailable) → <strong>Astro</strong>: Strasbourg Astronomy Data Centre Policy | <strong>Bio</strong>: — | <strong>EO</strong>: ZMPP.</li>
+<li><strong>I1 Data</strong> (I1 - Knowledge representation language used) → <strong>Astro</strong>: Flexible Image Transport System | <strong>Bio</strong>: — | <strong>EO</strong>: NetCDF.</li>
+<li><strong>I1 Metadata</strong> (I1 - Knowledge representation language used) → <strong>Astro</strong>: eXtensible Markup Language (XML), RDF | <strong>Bio</strong>: JSON | <strong>EO</strong>: JSON-LD.</li>
+<li><strong>I2 Data</strong> (I2 - FAIR vocabularies used) → <strong>Astro</strong>: IVOA Vocabulary: Unified Astronomy Thesaurus | <strong>Bio</strong>: — | <strong>EO</strong>: NetCDF CF-1.11.</li>
+<li><strong>I2 Metadata</strong> (I2 - FAIR vocabularies used) → <strong>Astro</strong>: IVOA Vocabulary: Unified Astronomy Thesaurus | <strong>Bio</strong>: National Center for Biotechnology Information Taxonomy | <strong>EO</strong>: RO-Crate.</li>
+<li><strong>I3 Data</strong> (I3 - Qualified references to other data) → <strong>Astro</strong>: MMODA Astrophysical Workflow Ontology, Ontology of Astronomical Object Types | <strong>Bio</strong>: — | <strong>EO</strong>: DataCite Metadata Scheme.</li>
+<li><strong>I3 Metadata</strong> (I3 - Qualified references to other data) → <strong>Astro</strong>: MMODA Astrophysical Workflow Ontology, Ontology of Astronomical Object Types | <strong>Bio</strong>: Biological Imaging methods Ontology, Cellular Microscopy Phenotype Ontology, Experimental Factor Ontology, SNOMED CT ontology | <strong>EO</strong>: RO-Crate.</li>
+<li><strong>R1.2 Data</strong> (R1.2 - Detailed provenance) → <strong>Astro</strong>: PROV-O | <strong>Bio</strong>: — | <strong>EO</strong>: NetCDF CF-1.11.</li>
+<li><strong>R1.2 Metadata</strong> (R1.2 - Detailed provenance) → <strong>Astro</strong>: PROV-O | <strong>Bio</strong>: — | <strong>EO</strong>: RO-Crate.</li>
+</ul>
+<h2>❓ Joint decisions needed</h2>
+<ul>
+<li><strong>A1 Data</strong> — A1 - Retrievable by identifier using standard protocol</li>
+<li><strong>A1 Metadata</strong> — A1 - Retrievable by identifier using standard protocol</li>
+<li><strong>R1 Data</strong> — R1 - Richly described with accurate attributes</li>
+<li><strong>R1 Metadata</strong> — R1 - Richly described with accurate attributes</li>
+<li><strong>R1.3 Data</strong> — R1.3 - Meet domain-relevant community standards</li>
+<li><strong>R1.3 Metadata</strong> — R1.3 - Meet domain-relevant community standards</li>
+</ul>
+<footer class="provenance"><hr><p>Built 2026-12-20 16:00 UTC by <a href="https://github.com/annefou/FIP-Analyzer">FIP-Analyzer</a> v0.1.0 (<a href="https://github.com/annefou/FIP-Analyzer/commit/9ca3684">9ca3684</a>) from the nanopub network. FIPs compared: <a href="https://w3id.org/np/RA0nlMrlMJFm_NqQvPuES73-0rNa8A35VXlHWLMtWrRuY">FIESTA Astro FIP v1.0.0</a>, <a href="https://w3id.org/np/RAiEW_g7wsXXMJINFJ3Qx7h2avPu1rx4yp1SE7Mw8jFkU">FIESTA Bio FIP v1.0.0</a>, <a href="https://w3id.org/np/RAQXwdUrfZ40k2MdeDv9fokzyh35UKuN3w17G2yO4Wm8A">FIESTA EO FIP v1.0.2</a>. This is the snapshot kept with the release.</p></footer>
+</body></html>
