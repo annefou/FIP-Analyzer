@@ -1,5 +1,7 @@
 # FIP-Analyzer
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25456824.svg)](https://doi.org/10.5281/zenodo.25456824)
+
 Tools to read and compare FAIR Implementation Profiles (FIPs) published as
 nanopublications.
 
@@ -63,7 +65,9 @@ results for the FIESTA FIPs.
 
 ## Citation and funding
 
-Cite the archived release (see `CITATION.cff`). Developed in the OSCARS-FIESTA
+Cite the archived release: [doi:10.5281/zenodo.25456824](https://doi.org/10.5281/zenodo.25456824)
+(concept DOI, always the latest version; v0.1.0 is
+[10.5281/zenodo.25456825](https://doi.org/10.5281/zenodo.25456825)). See `CITATION.cff`. Developed in the OSCARS-FIESTA
 project (EU Horizon Europe grant 101129751).
 
 ## Licence
