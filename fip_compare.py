@@ -17,6 +17,9 @@ import json
 import base64
 import hashlib
 import argparse
+import re
+import subprocess
+from datetime import datetime, timezone
 from io import BytesIO
 from pathlib import Path
 from collections import defaultdict
@@ -191,8 +194,9 @@ def is_stub(res: dict) -> bool:
 
 def resources_for_axis(organized: dict, principle: str, axis: str) -> list:
     """axis is 'data' or 'metadata'. Stub declarations are filtered out."""
-    return [r for r in (organized.get(principle, {}).get(axis, []) or [])
-            if not is_stub(r)]
+    return sorted((r for r in (organized.get(principle, {}).get(axis, []) or [])
+                   if not is_stub(r)),
+                  key=lambda r: (r.get("label") or "").lower())
 
 
 # ---------- 1. Side-by-side table ------------------------------------------
@@ -847,21 +851,73 @@ DASHBOARD_CSS = """
   .legend .swatch.all-agree { background: #cdebcd; }
   .legend .swatch.all-present { background: #ecf7ec; }
   .legend .swatch.all-empty { background: #f5e9e9; }
+  footer.provenance { font-size: 0.8em; color: #666; margin-top: 2em; }
 """
 
 
-def render_report_page(title: str, body_html: str) -> str:
+def _citation_field(name: str) -> str:
+    """A top-level scalar from CITATION.cff (version, doi), or ""."""
+    cff = Path(__file__).with_name("CITATION.cff")
+    if not cff.exists():
+        return ""
+    m = re.search(rf"^{name}:\s*['\"]?([^'\"\n]+)", cff.read_text(), re.M)
+    return m.group(1).strip() if m else ""
+
+
+def _commit() -> str:
+    sha = os.environ.get("GITHUB_SHA", "")
+    if not sha:
+        try:
+            sha = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True,
+                                 text=True, cwd=Path(__file__).parent).stdout.strip()
+        except Exception:
+            sha = ""
+    return sha[:7]
+
+
+def render_footer(fips: list, snapshot: bool = False) -> str:
+    """Provenance: when the page was built, from which code, on which FIPs."""
+    built = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    repo = "https://github.com/annefou/FIP-Analyzer"
+    sha = _commit()
+    code = f'<a href="{repo}/commit/{sha}">{sha}</a>' if sha else ""
+    version = _citation_field("version")
+    doi = _citation_field("doi")
+    fip_items = []
+    for f in fips:
+        stem = Path(f["path"]).stem
+        label = f["info"].get("label") or f["name"]
+        ver = f["info"].get("version")
+        text = f"{label}" + (f" v{ver}" if ver else "")
+        fip_items.append(f'<a href="https://w3id.org/np/{stem}">{text}</a>'
+                         if stem.startswith("RA") else text)
+    archive = (f'Archived versions: <a href="https://doi.org/{doi}">doi:{doi}</a> '
+               f'(resolves to the latest release). ') if doi else ""
+    return (f'<footer class="provenance"><hr><p>Built {built} by '
+            f'<a href="{repo}">FIP-Analyzer</a>'
+            + (f" v{version}" if version else "")
+            + (f" ({code})" if code else "")
+            + f" from the nanopub network. FIPs compared: {', '.join(fip_items)}. "
+            + archive
+            + ('This is the snapshot kept with the release.' if snapshot else
+               'This page is rebuilt from the latest FIPs; cite the archived '
+               'version for a fixed record.')
+            + '</p></footer>')
+
+
+def render_report_page(title: str, body_html: str, footer: str = "") -> str:
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>{title}</title>
 <style>{DASHBOARD_CSS}</style></head>
 <body>
 <p><a href="index.html">← Back to dashboard</a></p>
 {body_html}
+{footer}
 </body></html>
 """
 
 
-def render_dashboard(fips: list, rows: list) -> str:
+def render_dashboard(fips: list, rows: list, snapshot: bool = False) -> str:
     venn_img = None
     if HAS_VENN and 2 <= len(fips) <= 3:
         venn_img = fig_to_b64(plot_venn(fips))
@@ -918,6 +974,7 @@ def render_dashboard(fips: list, rows: list) -> str:
 </div>
 
 {venn_block}
+{render_footer(fips, snapshot)}
 </body>
 </html>
 """
@@ -938,6 +995,8 @@ def main():
     parser.add_argument("--output", default="fip_comparison_output",
                         help="Output directory (default: fip_comparison_output)")
     parser.add_argument("--debug", action="store_true", help="Verbose parsing output.")
+    parser.add_argument("--snapshot", action="store_true",
+                        help="Mark the pages as the snapshot kept with a release.")
     args = parser.parse_args()
 
     if len(args.inputs) < 2:
@@ -971,9 +1030,9 @@ def main():
     for stem, (title, md_text) in reports.items():
         (out / f"{stem}.md").write_text(md_text)
         html_body = md_lib.markdown(md_text, extensions=["tables"])
-        (out / f"{stem}.html").write_text(render_report_page(title, html_body))
+        (out / f"{stem}.html").write_text(render_report_page(title, html_body, render_footer(fips, args.snapshot)))
         print(f"   ✅ {stem}.md + {stem}.html")
-    (out / "index.html").write_text(render_dashboard(fips, rows))
+    (out / "index.html").write_text(render_dashboard(fips, rows, args.snapshot))
     print(f"   ✅ index.html")
 
     print(f"\n🎉 Done. Open {out}/index.html in a browser.")
